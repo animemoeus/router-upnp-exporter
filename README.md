@@ -4,9 +4,13 @@ Because your ISP thought giving you SNMP, SSH, or basic human dignity on a Huawe
 
 Instead of installing `node_exporter` on a locked-down ONT that breaks a sweat rendering its own web UI, this tiny Alpine Docker container politely asks the router for its WAN numbers over UPnP IGD by running `upnpc -s`, then hands them to Prometheus. Yes, in 2026, we are parsing CLI output from a 2000s multicast protocol just to draw a bandwidth graph. Welcome to homelabbing.
 
+![Huawei EG8041V5 Grafana Dashboard](assets/grafana-dashboard.png)
+
 ## Quick Start
 
-1. Log into your router, enable UPnP, and actually click **Apply**. (Checking the box and staring at it does nothing.)
+1. Log into your router, enable UPnP (**Network Application -> UPnP Configuration**), and actually click **Apply**. (Checking the box and staring at it does nothing.)
+
+   ![Huawei EG8041V5 UPnP Configuration](assets/upnp-config.png)
 2. Optionally copy `.env.example` to `.env` if you want to change the default port, timeout, LAN interface, or UPnP URL:
 
 ```bash
@@ -63,10 +67,10 @@ Replace `192.168.18.10` with the LAN IP of the host running this container. Hard
 Import [grafana-dashboard.json](grafana-dashboard.json) in Grafana via **Dashboards -> New -> Import**, pick your Prometheus datasource, and pretend your ISP router is enterprise hardware.
 
 Main queries included:
-- Download (bps): `rate(router_wan_bytes_received_total[1m]) * 8`
-- Upload (bps): `rate(router_wan_bytes_sent_total[1m]) * 8`
-- RX packets/s: `rate(router_wan_packets_received_total[1m])`
-- TX packets/s: `rate(router_wan_packets_sent_total[1m])`
+- Download (bps): `rate(router_wan_bytes_received_total[$__rate_interval]) * 8`
+- Upload (bps): `rate(router_wan_bytes_sent_total[$__rate_interval]) * 8`
+- RX packets/s: `rate(router_wan_packets_received_total[$__rate_interval])`
+- TX packets/s: `rate(router_wan_packets_sent_total[$__rate_interval])`
 
 ## Environment Variables
 

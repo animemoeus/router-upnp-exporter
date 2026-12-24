@@ -4,6 +4,7 @@
 __pycache__
 *.pyc
 README.md
+assets/
 grafana-dashboard.json
 prometheus.yml.example
 test_exporter.py
