@@ -5,13 +5,19 @@ Prometheus exporter berbasis Docker untuk memantau statistik WAN dari router UPn
 ## Quick Start
 
 1. Pastikan UPnP di router sudah diaktifkan dan diklik **Apply**.
-2. Build dan jalankan container:
+2. (Opsional) Salin `.env.example` ke `.env` jika ingin mengubah port, timeout, interface LAN, atau URL UPnP:
+
+```bash
+cp .env.example .env
+```
+
+3. Build dan jalankan container:
 
 ```bash
 docker compose up -d --build
 ```
 
-3. Cek output metrik:
+4. Cek output metrik:
 
 ```bash
 curl -s http://localhost:9840/metrics
