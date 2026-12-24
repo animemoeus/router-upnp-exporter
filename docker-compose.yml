@@ -1,0 +1,15 @@
+services:
+  router-upnp-exporter:
+    build: .
+    container_name: router-upnp-exporter
+    restart: unless-stopped
+    # Diperlukan supaya upnpc bisa mengirim multicast SSDP ke router di LAN.
+    network_mode: host
+    environment:
+      - PORT=9840
+      - BIND_HOST=0.0.0.0
+      - UPNP_TIMEOUT=8
+      # Opsional: isi nama interface LAN jika server punya lebih dari satu NIC.
+      # - UPNP_MULTICAST_IF=eth0
+      # Opsional: isi URL desc XML UPnP jika ingin skip SSDP discovery.
+      # - UPNP_URL=http://192.168.18.1:49652/49652gatedesc.xml
