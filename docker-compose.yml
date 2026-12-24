@@ -11,3 +11,5 @@ services:
       - UPNP_TIMEOUT=${UPNP_TIMEOUT:-8}
       - UPNP_MULTICAST_IF=${UPNP_MULTICAST_IF:-}
       - UPNP_URL=${UPNP_URL:-}
+    ports:
+      - "100.71.110.19:54000:9840"
