@@ -3,7 +3,7 @@ services:
     build: .
     container_name: router-upnp-exporter
     restart: unless-stopped
-    # Diperlukan supaya upnpc bisa mengirim multicast SSDP ke router di LAN.
+    # Required so upnpc can send SSDP multicast packets to the router on the LAN.
     network_mode: host
     environment:
       - PORT=${PORT:-9840}
